@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JOSÉ DO 7</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Tela inteira cheia de colunas na vertical */
+    #fundo {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: space-between;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .coluna {
+      flex: 1;
+      color: #00ff00;
+      font-family: "Courier New", monospace;
+      font-size: 18px;
+      line-height: 24px;
+      text-align: center;
+      white-space: pre;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    .coluna.sobe  { animation-name: subir; }
+    .coluna.desce { animation-name: descer; }
+
+    @keyframes subir {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-50%); }
+    }
+
+    @keyframes descer {
+      from { transform: translateY(-50%); }
+      to   { transform: translateY(0); }
+    }
+
+    h1 {
+      position: relative;
+      z-index: 2;
+      color: #00ff00;
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: clamp(2.5rem, 11vw, 12rem);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      text-align: center;
+      text-shadow:
+        0 0 6px #000, 0 0 12px #000, 0 0 24px #000, 0 0 40px #000,
+        0 0 20px rgba(0, 255, 0, 0.5);
+    }
+
+    /* Botão no canto inferior esquerdo */
+    .botao {
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      z-index: 3;
+      padding: 12px 24px;
+      background: #000000;
+      color: #00ff00;
+      border: 2px solid #00ff00;
+      border-radius: 6px;
+      font-family: "Courier New", monospace;
+      font-size: 1rem;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .botao:hover,
+    .botao:focus-visible {
+      background: #00ff00;
+      color: #000000;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .coluna { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="fundo"></div>
+  <h1>TROPA MDT DO 7</h1>
+
+  <!-- COLOQUE SEU LINK AQUI, dentro das aspas do href -->
+  <a class="botao" href="https://observatoriofakenews.eci.ufmg.br/wp-content/uploads/2018/06/kid.png" target="_blank">Clique aqui</a>
+  
+
+  <script>
+    const LARGURA_COLUNA = 26;  // largura de cada coluna em pixels
+    const ALTURA_LINHA = 24;    // precisa ser igual ao line-height do CSS
+    const fundo = document.getElementById("fundo");
+
+    function sequencia(quantidade) {
+      let texto = "";
+      for (let i = 0; i < quantidade; i++) {
+        texto += (Math.random() < 0.5 ? "0" : "1") + "\n";
+      }
+      return texto;
+    }
+
+    function montar() {
+      fundo.innerHTML = "";
+      const quantidadeColunas = Math.ceil(window.innerWidth / LARGURA_COLUNA);
+      const numerosPorColuna = Math.ceil(window.innerHeight / ALTURA_LINHA) + 2;
+
+      for (let i = 0; i < quantidadeColunas; i++) {
+        const coluna = document.createElement("div");
+        coluna.className = "coluna " + (i % 2 === 0 ? "sobe" : "desce");
+        const s = sequencia(numerosPorColuna);
+        coluna.textContent = s + s;
+        coluna.style.animationDuration = (8 + Math.random() * 14) + "s";
+        coluna.style.opacity = 0.25 + Math.random() * 0.35;
+        fundo.appendChild(coluna);
+      }
+    }
+
+    montar();
+
+    let espera;
+    window.addEventListener("resize", () => {
+      clearTimeout(espera);
+      espera = setTimeout(montar, 200);
+    });
+  </script>
+</body>
+</html>
